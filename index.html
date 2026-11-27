@@ -111,10 +111,63 @@
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
   footer a { color: var(--text-soft); }
 
+
+  /* hero atmosphere */
+  .hero { position: relative; overflow: hidden; }
+  .hero .wrap { position: relative; z-index: 2; }
+  #snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .aurora { position: absolute; inset: -20% -10% auto -10%; height: 70%; z-index: 0; pointer-events: none; filter: blur(48px); opacity: 0.55;
+    background: conic-gradient(from 200deg at 60% 40%, transparent 0deg, rgba(64, 230, 190, 0.55) 60deg, rgba(90, 160, 255, 0.45) 120deg, transparent 180deg, rgba(150, 110, 255, 0.35) 250deg, transparent 320deg);
+    animation: aurora 18s ease-in-out infinite alternate; }
+  @keyframes aurora { 0% { transform: translateX(-6%) rotate(-4deg) scaleY(1); } 50% { transform: translateX(4%) rotate(3deg) scaleY(1.15); } 100% { transform: translateX(8%) rotate(-2deg) scaleY(0.95); } }
+  .app-icon { animation: bob 6s ease-in-out infinite; }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-10px) rotate(1.5deg); } }
+  .wordmark { background: linear-gradient(100deg, #CBEAF8 0%, #FFFFFF 35%, #8FD3F4 50%, #CBEAF8 65%, #CBEAF8 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 7s linear infinite; }
+  @keyframes shimmer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .cta { display: inline-flex; align-items: center; gap: 8px; border-radius: 14px; padding: 12px 20px; font: 700 16px "Play", sans-serif; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+  .cta.primary { background: linear-gradient(180deg, #A9E1FA, #6CC2EE); color: #08121E; box-shadow: 0 10px 30px rgba(108, 194, 238, 0.35); }
+  .cta.ghost { border: 1px solid var(--line); color: var(--ice-soft); background: rgba(143, 211, 244, 0.06); }
+  .cta:hover { transform: translateY(-2px); }
+
+  /* screenshots */
+  .shots { display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 24px 28px; margin: 0 -24px; scrollbar-width: none; }
+  .shots::-webkit-scrollbar { display: none; }
+  .phone { flex: 0 0 236px; scroll-snap-align: center; text-align: center; }
+  .phone .frame { position: relative; border-radius: 38px; padding: 9px; background: linear-gradient(160deg, #2A4A68, #0E1C2C); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(143, 211, 244, 0.18) inset; transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease; }
+  .phone .frame img { display: block; width: 100%; height: auto; border-radius: 30px; aspect-ratio: 640 / 1391; object-fit: cover; }
+  .phone .frame::after { content: ""; position: absolute; inset: 9px; border-radius: 30px; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.18) 45%, transparent 60%); background-size: 250% 100%; background-position: 140% 0; opacity: 0; transition: background-position .9s ease, opacity .3s ease; }
+  .phone:hover .frame { transform: translateY(-8px) rotate(-1deg); box-shadow: 0 34px 70px rgba(0, 0, 0, 0.6), 0 0 40px rgba(143, 211, 244, 0.18); }
+  .phone:hover .frame::after { background-position: -40% 0; opacity: 1; }
+  .phone h3 { font-size: 18px; margin: 18px 0 4px; }
+  .phone p { margin: 0; color: var(--text-soft); font-size: 15px; }
+  .shots-hint { color: var(--text-soft); font-size: 14px; margin: -8px 0 0; }
+  @media (min-width: 900px) {
+    .shots { overflow: visible; padding: 8px 0 28px; margin: 0; }
+    .phone { flex: 1 1 0; min-width: 0; }
+    .shots-hint { display: none; }
+  }
+
+  /* feature cards */
+  .card { position: relative; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .card:hover { transform: translateY(-4px); border-color: #2E5A80; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+  .card .ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 12px; background: rgba(143, 211, 244, 0.1); border: 1px solid #24486A; font-size: 22px; }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aurora, .app-icon, .wordmark { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    #snow { display: none; }
+  }
+
   @media (max-width: 560px) {
     nav { gap: 14px; }
     nav a.hide-sm { display: none; }
     .hero { padding: 56px 0 48px; }
+    .phone { flex-basis: 208px; }
   }
 </style>
 </head>
@@ -127,6 +180,7 @@
       lce Fysh
     </a>
     <nav>
+      <a class="hide-sm" href="#screens">Screens</a>
       <a class="hide-sm" href="#game">The game</a>
       <a href="#privacy">Privacy</a>
       <a href="#support">Support</a>
@@ -136,6 +190,8 @@
 
 <main>
   <div class="hero">
+    <div class="aurora" aria-hidden="true"></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
     <div class="wrap">
       <img class="app-icon" src="icon.png" alt="lce Fysh app icon" width="120" height="120">
       <p class="kicker">iPhone &amp; iPad · iOS 17+</p>
@@ -148,8 +204,27 @@
         <span class="pill">No ads</span>
         <span class="pill">Plays offline</span>
       </div>
+      <div class="btn-row">
+        <a class="cta primary" href="#screens">See the voyage</a>
+        <a class="cta ghost" href="#privacy">Privacy policy</a>
+      </div>
     </div>
   </div>
+
+  <section id="screens">
+    <div class="wrap">
+      <p class="kicker reveal">Screens</p>
+      <h2 class="reveal">A cold, beautiful voyage</h2>
+      <p class="sub reveal">Swipe through a few moments from the journey.</p>
+      <div class="shots">
+        <div class="phone reveal"><div class="frame"><img src="shots/story.jpg" alt="Story screen on the island of Skjoldmar" loading="lazy" width="640" height="1391"></div><h3>A story to sail for</h3><p>Leave Skjoldmar, the last island before the endless ice.</p></div>
+        <div class="phone reveal"><div class="frame"><img src="shots/sail.jpg" alt="Sailing between islands with hull, warmth and food bars" loading="lazy" width="640" height="1391"></div><h3>Keep the fire going</h3><p>Fish, eat, burn wood and patch the hull between crossings.</p></div>
+        <div class="phone reveal"><div class="frame"><img src="shots/battle.jpg" alt="Snowball battle against the sea monster Gulpfin" loading="lazy" width="640" height="1391"></div><h3>Snowballs vs. Gulpfin</h3><p>Tap the monster to throw, pack more snow, or flee and lose hull.</p></div>
+        <div class="phone reveal"><div class="frame"><img src="shots/loot.jpg" alt="Treasure chest reward after a won battle" loading="lazy" width="640" height="1391"></div><h3>Claim the spoils</h3><p>Every win drops nails and fish to carry you further north.</p></div>
+      </div>
+      <p class="shots-hint">Swipe or scroll sideways to see more →</p>
+    </div>
+  </section>
 
   <section id="game">
     <div class="wrap">
@@ -157,12 +232,12 @@
       <h2>What you'll do</h2>
       <p class="sub">A survival voyage where every choice costs warmth, food or time.</p>
       <div class="grid">
-        <div class="card"><h3>Sail the route</h3><p>Pick your way across a chain of frozen islands. Every voyage is a new route.</p></div>
-        <div class="card"><h3>Fish to survive</h3><p>Cast your line through the ice and land the catch before hunger and cold catch up with you.</p></div>
-        <div class="card"><h3>Gather and repair</h3><p>Collect wood and nails in the forest to patch your boat before the next crossing.</p></div>
-        <div class="card"><h3>Snowball battles</h3><p>Sea monsters block the way. Hold them off with well-aimed snowballs.</p></div>
-        <div class="card"><h3>Riddles of the ice</h3><p>Some islands are traps. Answer the question to pass, or pay the price.</p></div>
-        <div class="card"><h3>Beat your record</h3><p>Your best voyages are saved, so you can see how far you made it last time.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">⛵</div><h3>Sail the route</h3><p>Pick your way across a chain of frozen islands. Every voyage is a new route.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🎣</div><h3>Fish to survive</h3><p>Cast your line through the ice and land the catch before hunger and cold catch up with you.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🪵</div><h3>Gather and repair</h3><p>Collect wood and nails in the forest to patch your boat before the next crossing.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">❄️</div><h3>Snowball battles</h3><p>Sea monsters block the way. Hold them off with well-aimed snowballs.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">❓</div><h3>Riddles of the ice</h3><p>Some islands are traps. Answer the question to pass, or pay the price.</p></div>
+        <div class="card reveal"><div class="ico" aria-hidden="true">🏆</div><h3>Beat your record</h3><p>Your best voyages are saved, so you can see how far you made it last time.</p></div>
       </div>
     </div>
   </section>
@@ -173,7 +248,7 @@
       <h2>Privacy Policy</h2>
       <p class="muted">Effective November 27, 2026</p>
 
-      <div class="summary">
+      <div class="summary reveal">
         <h3>The short version</h3>
         <ul>
           <li>We do not collect any personal data. We have no servers and no accounts.</li>
@@ -220,28 +295,28 @@
       <h2>Help &amp; questions</h2>
       <p class="sub">Answers to the most common questions. If yours isn't here, write to us.</p>
 
-      <details>
+      <details class="reveal">
         <summary>Do I need an account or internet?</summary>
         <p>No. The game has no sign-in and plays fully offline.</p>
       </details>
-      <details>
+      <details class="reveal">
         <summary>Is my voyage saved if I close the game?</summary>
         <p>Yes. Your current expedition and records are saved on your device automatically.</p>
       </details>
-      <details>
+      <details class="reveal">
         <summary>Will my progress move to a new iPhone?</summary>
         <p>Yes, if you restore your new iPhone from an iCloud or computer backup of the old one. The game has no cloud account of its own.</p>
       </details>
-      <details>
+      <details class="reveal">
         <summary>How do I start over?</summary>
         <p>Start a new voyage from the title screen. To erase everything, delete the game and install it again.</p>
       </details>
-      <details>
+      <details class="reveal">
         <summary>Are there purchases or ads?</summary>
         <p>No. There are no in-app purchases and no advertising.</p>
       </details>
 
-      <div class="contact">
+      <div class="contact reveal">
         <h3>Contact support</h3>
         <div class="email"><a href="mailto:jasperasherr@icloud.com">jasperasherr@icloud.com</a></div>
         <div class="btns">
@@ -268,6 +343,39 @@
     catch (e) { copy.textContent = email; }
     setTimeout(() => { copy.textContent = "Copy address"; }, 1800);
   });
+
+  (() => {
+    const els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach((e, i) => { e.style.transitionDelay = (e.classList.contains("phone") || e.classList.contains("card") ? (i % 4) * 90 : 0) + "ms"; io.observe(e); });
+  })();
+
+  (() => {
+    const c = document.getElementById("snow");
+    if (!c || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = c.getContext("2d");
+    let w, h, flakes = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function size() {
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(140, w * h / 9000));
+      flakes = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 0.6, s: Math.random() * 0.6 + 0.25, d: Math.random() * Math.PI * 2 }));
+    }
+    function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.s; f.d += 0.01; f.x += Math.sin(f.d) * 0.35;
+        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(230, 245, 255," + (0.35 + f.r / 5) + ")"; ctx.fill();
+      }
+      requestAnimationFrame(tick);
+    }
+    size(); window.addEventListener("resize", size); tick();
+  })();
 </script>
 </body>
 </html>
