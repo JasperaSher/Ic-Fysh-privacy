@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lce Fysh — Privacy &amp; Support</title>
+<meta name="description" content="Privacy and support for lce Fysh, a winter survival voyage game. No account, no tracking, everything stays on your device.">
+<meta property="og:title" content="lce Fysh">
+<meta property="og:description" content="Privacy and support for lce Fysh. No account, no tracking, everything stays on your device.">
+<meta name="theme-color" content="#0B1624">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1624'/%3E%3Cpath d='M12 34c8-10 22-10 30 0-8 10-22 10-30 0z' fill='%238FD3F4'/%3E%3Cpath d='M42 34l10-7v14z' fill='%238FD3F4'/%3E%3Ccircle cx='22' cy='32' r='2.5' fill='%230B1624'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iceberg&family=Play:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B1624;
+    --bg2: #102235;
+    --surface: #13283D;
+    --line: #1F3A55;
+    --ice: #8FD3F4;
+    --ice-soft: #CBEAF8;
+    --frost: #E8F4FB;
+    --text: #DCE9F2;
+    --text-soft: #8EA6BA;
+    --warm: #F2B66D;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 17px/1.65 "Play", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ice); }
+  h1, h2, h3 { color: var(--frost); line-height: 1.15; font-weight: 700; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 22, 36, 0.88);
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--frost); font-weight: 700; font-size: 17px; }
+  .mark { width: 32px; height: 32px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; }
+  nav { display: flex; gap: 22px; }
+  nav a { color: var(--text-soft); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--ice); }
+
+  .hero {
+    padding: 88px 0 72px;
+    background:
+      radial-gradient(ellipse 70% 60% at 70% 0%, rgba(143, 211, 244, 0.18), transparent 70%),
+      linear-gradient(180deg, var(--bg2) 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  .wordmark { font-family: "Iceberg", "Play", sans-serif; font-size: clamp(54px, 11vw, 96px); letter-spacing: 0.08em; color: var(--ice-soft); margin: 0 0 6px; line-height: 1; text-shadow: 0 0 40px rgba(143, 211, 244, 0.35); }
+  .tagline { font-size: 20px; color: var(--text-soft); margin: 0 0 28px; }
+  .hero p.lead { font-size: 19px; color: var(--text); max-width: 620px; margin: 0 0 28px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { border: 1px solid var(--line); background: rgba(143, 211, 244, 0.06); color: var(--ice-soft); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 72px; }
+  section:first-of-type { border-top: 0; }
+  section h2 { font-size: 34px; margin: 0 0 8px; }
+  .kicker, .policy .kicker { text-transform: uppercase; letter-spacing: 0.16em; font-size: 13px; font-weight: 700; color: var(--ice); margin: 0 0 6px; }
+  .sub { color: var(--text-soft); margin: 0 0 32px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+  .card h3 { font-size: 20px; margin: 0 0 6px; }
+  .card p { margin: 0; color: var(--text-soft); font-size: 16px; }
+
+  .summary { background: linear-gradient(135deg, #16324C, #0F2236); border: 1px solid #2A4E70; border-radius: 22px; padding: 26px 28px; margin-bottom: 36px; }
+  .summary h3 { color: var(--ice); margin: 0 0 12px; font-size: 22px; }
+  .summary ul { margin: 0; padding-left: 20px; }
+  .summary li, .policy .summary li { margin: 4px 0; color: var(--frost); }
+
+  .policy h3 { font-size: 22px; margin: 34px 0 8px; }
+  .policy p, .policy li { color: var(--text); }
+  .policy ul { padding-left: 20px; }
+  .policy li { margin: 6px 0; }
+  .muted { color: var(--text-soft); font-size: 15px; }
+
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 20px; margin-bottom: 10px; }
+  details[open] { border-color: var(--ice); }
+  summary { cursor: pointer; font-weight: 700; color: var(--frost); list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--ice); }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 10px 0 0; color: var(--text-soft); }
+
+  .contact { margin-top: 28px; background: linear-gradient(135deg, #16324C, #0F2236); border: 1px solid #2A4E70; border-radius: 22px; padding: 26px 28px; }
+  .contact h3 { margin: 0 0 6px; font-size: 22px; }
+  .contact .email { font-size: 19px; font-weight: 700; word-break: break-all; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn { display: inline-block; border-radius: 12px; padding: 10px 18px; font: 700 16px "Play", sans-serif; text-decoration: none; cursor: pointer; border: 1px solid var(--ice); }
+  .btn.primary { background: var(--ice); color: var(--bg); }
+  .btn.ghost { background: transparent; color: var(--ice); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--text-soft); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: var(--text-soft); }
+
+  @media (max-width: 560px) {
+    nav { gap: 14px; }
+    nav a.hide-sm { display: none; }
+    .hero { padding: 56px 0 48px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12c3.5-4.5 9.5-4.5 13 0-3.5 4.5-9.5 4.5-13 0z" fill="#8FD3F4"/><path d="M16 12l5-3.5v7z" fill="#8FD3F4"/><circle cx="7.5" cy="11.5" r="1.1" fill="#0B1624"/></svg>
+      </span>
+      lce Fysh
+    </a>
+    <nav>
+      <a class="hide-sm" href="#game">The game</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="kicker">iPhone &amp; iPad · iOS 17+</p>
+      <h1 class="wordmark">ICE FYSH</h1>
+      <p class="tagline">The Lone Voyage of Eiri</p>
+      <p class="lead">One man, one rod, a frozen sea. Sail between northern islands, fish to stay alive, repair your boat and fight off sea monsters with snowballs on the long way home.</p>
+      <div class="pills">
+        <span class="pill">No account</span>
+        <span class="pill">No tracking</span>
+        <span class="pill">No ads</span>
+        <span class="pill">Plays offline</span>
+      </div>
+    </div>
+  </div>
+
+  <section id="game">
+    <div class="wrap">
+      <p class="kicker">The game</p>
+      <h2>What you'll do</h2>
+      <p class="sub">A survival voyage where every choice costs warmth, food or time.</p>
+      <div class="grid">
+        <div class="card"><h3>Sail the route</h3><p>Pick your way across a chain of frozen islands. Every voyage is a new route.</p></div>
+        <div class="card"><h3>Fish to survive</h3><p>Cast your line through the ice and land the catch before hunger and cold catch up with you.</p></div>
+        <div class="card"><h3>Gather and repair</h3><p>Collect wood and nails in the forest to patch your boat before the next crossing.</p></div>
+        <div class="card"><h3>Snowball battles</h3><p>Sea monsters block the way. Hold them off with well-aimed snowballs.</p></div>
+        <div class="card"><h3>Riddles of the ice</h3><p>Some islands are traps. Answer the question to pass, or pay the price.</p></div>
+        <div class="card"><h3>Beat your record</h3><p>Your best voyages are saved, so you can see how far you made it last time.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap policy">
+      <p class="kicker">Privacy</p>
+      <h2>Privacy Policy</h2>
+      <p class="muted">Effective November 27, 2026</p>
+
+      <div class="summary">
+        <h3>The short version</h3>
+        <ul>
+          <li>We do not collect any personal data. We have no servers and no accounts.</li>
+          <li>Your game progress and records stay on your device.</li>
+          <li>No analytics, no advertising, no tracking, no third-party SDKs.</li>
+          <li>The game asks for no permissions and works fully offline.</li>
+        </ul>
+      </div>
+
+      <p>This policy explains how lce Fysh ("the game") handles information. The game was built to work without collecting anything about you.</p>
+
+      <h3>Information we collect</h3>
+      <p>None. The game does not ask you to create an account or sign in, and does not ask for your name, email or any other personal details. The game makes no network requests, and the developer receives no data from it.</p>
+
+      <h3>Information stored on your device</h3>
+      <p>To let you continue a voyage and see your best runs, the game saves your current expedition and your voyage records in its private storage on your iPhone or iPad. This data never leaves your device. It is included in your device backups (iCloud or computer) according to your own backup settings.</p>
+
+      <h3>Permissions</h3>
+      <p>The game does not ask for access to your location, camera, microphone, photos, contacts or notifications.</p>
+
+      <h3>Tracking, analytics and advertising</h3>
+      <p>The game does not track you across apps or websites, contains no advertising, and uses no analytics or crash-reporting services.</p>
+
+      <h3>In-app purchases</h3>
+      <p>The game has no in-app purchases and no payment links.</p>
+
+      <h3>Children</h3>
+      <p>The game does not knowingly collect information from anyone, including children, because it collects no information at all.</p>
+
+      <h3>Deleting your data</h3>
+      <p>Delete the game from your device to remove all saved progress and records. Because we hold no copy, there is nothing to request from us.</p>
+
+      <h3>Changes to this policy</h3>
+      <p>If the way the game handles information changes, this page will be updated and the effective date above will change.</p>
+
+      <h3>Contact</h3>
+      <p>Questions about privacy: <a href="mailto:jasperasherr@icloud.com">jasperasherr@icloud.com</a></p>
+    </div>
+  </section>
+
+  <section id="support">
+    <div class="wrap">
+      <p class="kicker">Support</p>
+      <h2>Help &amp; questions</h2>
+      <p class="sub">Answers to the most common questions. If yours isn't here, write to us.</p>
+
+      <details>
+        <summary>Do I need an account or internet?</summary>
+        <p>No. The game has no sign-in and plays fully offline.</p>
+      </details>
+      <details>
+        <summary>Is my voyage saved if I close the game?</summary>
+        <p>Yes. Your current expedition and records are saved on your device automatically.</p>
+      </details>
+      <details>
+        <summary>Will my progress move to a new iPhone?</summary>
+        <p>Yes, if you restore your new iPhone from an iCloud or computer backup of the old one. The game has no cloud account of its own.</p>
+      </details>
+      <details>
+        <summary>How do I start over?</summary>
+        <p>Start a new voyage from the title screen. To erase everything, delete the game and install it again.</p>
+      </details>
+      <details>
+        <summary>Are there purchases or ads?</summary>
+        <p>No. There are no in-app purchases and no advertising.</p>
+      </details>
+
+      <div class="contact">
+        <h3>Contact support</h3>
+        <div class="email"><a href="mailto:jasperasherr@icloud.com">jasperasherr@icloud.com</a></div>
+        <div class="btns">
+          <a class="btn primary" href="mailto:jasperasherr@icloud.com?subject=lce%20Fysh%20support">Email support</a>
+          <button class="btn ghost" type="button" id="copy">Copy address</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 lce Fysh</span>
+    <span><a href="#privacy">Privacy</a> · <a href="#support">Support</a></span>
+  </div>
+</footer>
+
+<script>
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", async () => {
+    const email = "jasperasherr@icloud.com";
+    try { await navigator.clipboard.writeText(email); copy.textContent = "Copied"; }
+    catch (e) { copy.textContent = email; }
+    setTimeout(() => { copy.textContent = "Copy address"; }, 1800);
+  });
+</script>
+</body>
+</html>
