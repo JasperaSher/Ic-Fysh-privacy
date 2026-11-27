@@ -8,7 +8,10 @@
 <meta property="og:title" content="lce Fysh">
 <meta property="og:description" content="Privacy and support for lce Fysh. No account, no tracking, everything stays on your device.">
 <meta name="theme-color" content="#0B1624">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1624'/%3E%3Cpath d='M12 34c8-10 22-10 30 0-8 10-22 10-30 0z' fill='%238FD3F4'/%3E%3Cpath d='M42 34l10-7v14z' fill='%238FD3F4'/%3E%3Ccircle cx='22' cy='32' r='2.5' fill='%230B1624'/%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:image" content="https://jasperasher.github.io/Ic-Fysh-privacy/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Iceberg&family=Play:wght@400;700&display=swap" rel="stylesheet">
@@ -47,7 +50,8 @@
   }
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--frost); font-weight: 700; font-size: 17px; }
-  .mark { width: 32px; height: 32px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; }
+  .mark { width: 32px; height: 32px; border-radius: 8px; display: block; }
+  .app-icon { width: 120px; height: 120px; border-radius: 27px; display: block; margin: 0 0 28px; box-shadow: 0 12px 40px rgba(143, 211, 244, 0.25), 0 0 0 1px rgba(143, 211, 244, 0.2); }
   nav { display: flex; gap: 22px; }
   nav a { color: var(--text-soft); text-decoration: none; font-size: 15px; }
   nav a:hover { color: var(--ice); }
@@ -119,9 +123,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#top">
-      <span class="mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 12c3.5-4.5 9.5-4.5 13 0-3.5 4.5-9.5 4.5-13 0z" fill="#8FD3F4"/><path d="M16 12l5-3.5v7z" fill="#8FD3F4"/><circle cx="7.5" cy="11.5" r="1.1" fill="#0B1624"/></svg>
-      </span>
+      <img class="mark" src="icon.png" alt="" width="32" height="32">
       lce Fysh
     </a>
     <nav>
@@ -135,6 +137,7 @@
 <main>
   <div class="hero">
     <div class="wrap">
+      <img class="app-icon" src="icon.png" alt="lce Fysh app icon" width="120" height="120">
       <p class="kicker">iPhone &amp; iPad · iOS 17+</p>
       <h1 class="wordmark">ICE FYSH</h1>
       <p class="tagline">The Lone Voyage of Eiri</p>
